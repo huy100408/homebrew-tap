@@ -2,8 +2,7 @@ cask "sentfinder" do
   version "0.5.0"
   sha256 "cbc4c1aacb3a28fb5d2b7c3d0710f6c470d19b84cdfdece40a47309e69b70434"
 
-  url "https://github.com/huy100408/SentFinder/releases/download/v#{version}/SentFinder-macos-universal.dmg",
-      verified: "github.com/huy100408/SentFinder/"
+  url "https://github.com/huy100408/SentFinder/releases/download/v#{version}/SentFinder-macos-universal.dmg"
   name "SentFinder"
   desc "Links Claude Code, Codex CLI and Hermes agents across computers over P2P"
   homepage "https://huy100408.github.io/SentFinder/"
@@ -14,17 +13,17 @@ cask "sentfinder" do
   end
 
   auto_updates true
-  depends_on macos: ">= :big_sur"
+  depends_on :macos
 
   app "SentFinder.app"
 
   # Releases are not notarized yet (huy100408/SentFinder#1). Without this, macOS
   # blocks the first launch and the user has to find Open Anyway in System
   # Settings. Same step as scripts/install-macos.sh. Remove once notarized.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/SentFinder.app"],
-                   sudo: false
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/SentFinder.app"],
+        writable_paths: ["{{appdir}}/SentFinder.app"]
   end
 
   uninstall quit: "dev.sentfinder.app"
